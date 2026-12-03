@@ -1,39 +1,331 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="de">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#100e0b">
-<title>AromaLux Parfümerie | Rathenow</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AromaLux | Premium Parfümerie</title>
 <style>
-:root{--bg:#100e0b;--panel:#1b1813;--gold:#d8b66e;--cream:#f7f0e3;--muted:#c0b5a2;--line:#40372a}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--cream);font-family:Arial,sans-serif;line-height:1.6}a{color:inherit;text-decoration:none}
-.wrap{width:min(1160px,92%);margin:auto}header{position:sticky;top:0;z-index:10;background:#100e0bf2;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-nav{height:78px;display:flex;align-items:center;justify-content:space-between}.brand{font:30px Georgia,serif;color:var(--gold);letter-spacing:2px}.brand small{display:block;text-align:center;font:9px Arial;letter-spacing:4px;color:var(--muted)}
-.links{display:flex;gap:25px;color:var(--muted);font-size:14px}.links a:hover{color:var(--gold)}.menu{display:none;background:none;border:1px solid var(--line);color:white;padding:9px;border-radius:4px}
-.hero{display:grid;grid-template-columns:1fr 1.08fr;gap:38px;align-items:center;padding:62px 0 70px;min-height:570px}.eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold)}
-h1{font:clamp(48px,6.4vw,78px)/1.02 Georgia,serif;margin:18px 0}h1 em{color:var(--gold);font-weight:400}.hero p,.copy p{color:var(--muted);max-width:510px}
-.hero-photo{width:100%;height:420px;object-fit:cover;object-position:center 55%;border:1px solid #6b5734;box-shadow:0 20px 60px #0008}
-.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 19px;background:var(--gold);color:#17120a;font-weight:bold;border:1px solid var(--gold);border-radius:2px}.btn.alt{background:transparent;color:var(--cream);border-color:var(--line)}
-.section{padding:72px 0;border-top:1px solid var(--line)}.heading{text-align:center;margin:0 auto 34px}.heading h2,.copy h2{font:42px Georgia,serif;margin:8px 0}.heading p{color:var(--muted);margin:0}
-.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.gallery figure{margin:0;background:var(--panel);border:1px solid var(--line);overflow:hidden}.gallery img{width:100%;height:310px;display:block;object-fit:cover;transition:transform .35s}.gallery figure:hover img{transform:scale(1.025)}figcaption{padding:13px 15px;color:var(--muted);font-size:13px}
-.pricing{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}.pricing img{width:100%;max-height:520px;object-fit:cover;border:1px solid var(--line)}.price-list{background:var(--panel);border:1px solid var(--line);padding:26px}.price-list h3{font:27px Georgia;color:var(--gold);margin:0 0 12px}.price-row{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:12px 0}.price-row strong{color:var(--gold)}.small{font-size:12px;color:var(--muted)}
-.contact{display:grid;grid-template-columns:.85fr 1.15fr;gap:20px}.panel{background:var(--panel);border:1px solid var(--line);padding:25px}.panel h3{font:25px Georgia;color:var(--gold);margin:0 0 12px}.panel p{color:var(--muted);margin:7px 0}.socials{display:flex;gap:10px;flex-wrap:wrap;margin:17px 0}.socials a{border:1px solid #6c5735;color:var(--gold);padding:9px 13px;font-size:13px}.map{width:100%;height:100%;min-height:350px;border:0;filter:grayscale(.45)}
-footer{border-top:1px solid var(--line);padding:25px 0;text-align:center;color:var(--muted);font-size:13px}
-@media(max-width:760px){.links{display:none;position:absolute;top:78px;left:0;right:0;background:#17140f;padding:18px 4%;flex-direction:column;gap:15px}.links.open{display:flex}.menu{display:block}.hero{grid-template-columns:1fr;padding:42px 0}.hero-photo{height:300px}.gallery{grid-template-columns:1fr 1fr}.gallery img{height:220px}.pricing,.contact{grid-template-columns:1fr}.map{min-height:300px}.section{padding:55px 0}}
-@media(max-width:480px){.gallery{grid-template-columns:1fr}.gallery img{height:280px}h1{font-size:54px}.heading h2,.copy h2{font-size:34px}}
+:root {
+  --gold:#d8b66e;
+  --bg:#100e0b;
+  --panel:#1c1914;
+  --text:#f7f0e3;
+  --muted:#b9ad99;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Arial,sans-serif;
+}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;font:inherit}
+header{
+  position:sticky;top:0;z-index:10;
+  background:#100e0bf2;border-bottom:1px solid #443a29;
+}
+nav{
+  max-width:1200px;margin:auto;padding:17px 4%;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.logo{font:30px Georgia;color:var(--gold);letter-spacing:2px}
+.logo small{display:block;font:9px Arial;text-align:center;letter-spacing:4px}
+.navlinks{display:flex;gap:22px;align-items:center}
+.navlinks a:hover{color:var(--gold)}
+select,.input{
+  background:var(--panel);color:var(--text);
+  border:1px solid #665331;padding:11px;border-radius:5px;
+}
+.hero{
+  max-width:1200px;margin:auto;padding:75px 4%;
+  display:grid;grid-template-columns:1fr 1fr;gap:40px;
+  align-items:center;
+}
+.hero h1{font:clamp(48px,7vw,80px)/1.05 Georgia;margin:15px 0}
+.hero h1 span{color:var(--gold);font-style:italic}
+.hero p{color:var(--muted);line-height:1.8}
+.hero img{width:100%;height:420px;object-fit:cover;border:1px solid #665331}
+.eyebrow{color:var(--gold);letter-spacing:3px;font-size:12px}
+.btn{
+  display:inline-block;padding:13px 20px;
+  background:var(--gold);color:#17120a;
+  border:1px solid var(--gold);font-weight:bold;
+  border-radius:4px;margin:6px 5px 6px 0;
+}
+.btn.outline{background:transparent;color:var(--gold)}
+section{padding:65px 4%;border-top:1px solid #30291f}
+.container{max-width:1200px;margin:auto}
+.heading{text-align:center;margin-bottom:35px}
+.heading h2{font:40px Georgia}
+.heading p{color:var(--muted)}
+.products{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+}
+.product{
+  background:var(--panel);border:1px solid #41372a;padding:15px;
+}
+.product img{width:100%;height:240px;object-fit:cover}
+.product h3{font:25px Georgia}
+.product p{color:var(--muted)}
+.price{color:var(--gold);font-weight:bold}
+.product button{
+  background:var(--gold);border:0;padding:11px 15px;
+  width:100%;margin-top:12px;
+}
+.socials{
+  display:flex;justify-content:center;flex-wrap:wrap;gap:15px;
+}
+.socials a{
+  border:1px solid var(--gold);padding:16px 24px;
+  color:var(--gold);min-width:145px;text-align:center;
+}
+.socials a:hover{background:var(--gold);color:#100e0b}
+.location{
+  max-width:650px;margin:auto;background:var(--panel);
+  border:1px solid #665331;padding:25px;text-align:center;
+}
+.location h3{color:var(--gold);font:28px Georgia}
+.location p{color:var(--muted);line-height:1.8}
+.reviews{
+  max-width:650px;margin:auto;background:var(--panel);
+  padding:25px;border:1px solid #665331;
+}
+.stars{font-size:30px;color:var(--gold);cursor:pointer}
+textarea{width:100%;min-height:100px;margin:12px 0}
+footer{text-align:center;padding:30px;color:var(--muted)}
+.modal{
+  display:none;position:fixed;inset:0;background:#000c;
+  z-index:20;align-items:center;justify-content:center;padding:15px;
+}
+.modal-box{
+  background:var(--panel);border:1px solid var(--gold);
+  padding:28px;width:100%;max-width:400px;
+}
+.modal-box input{width:100%;margin:8px 0}
+.cart{color:var(--gold)}
+@media(max-width:750px){
+ .hero{grid-template-columns:1fr;padding-top:40px}
+ .hero img{height:300px}
+ .products{grid-template-columns:1fr 1fr}
+ .navlinks{gap:10px;font-size:12px;flex-wrap:wrap;justify-content:flex-end}
+ .logo{font-size:22px}
+}
+@media(max-width:480px){
+ .products{grid-template-columns:1fr}
+ nav{align-items:flex-start}
+ .navlinks{max-width:190px}
+}
 </style>
 </head>
 <body>
-<header><nav class="wrap"><a class="brand" href="#">AromaLux<small>PARFÜMERIE</small></a><div class="links" id="navlinks"><a href="#sortiment">Einblicke</a><a href="#preise">Preise</a><a href="#kontakt">Kontakt & Anfahrt</a></div><button class="menu" onclick="document.getElementById('navlinks').classList.toggle('open')">Menü</button></nav></header>
+
+<header>
+<nav>
+<a class="logo" href="#">AromaLux<small>PARFÜMERIE</small></a>
+<div class="navlinks">
+<a href="#home" data-i="home">Startseite</a>
+<a href="#catalog" data-i="catalog">Sortiment</a>
+<a href="#reviews" data-i="reviews">Bewertungen</a>
+<a href="#contact" data-i="contact">Kontakt</a>
+<button class="btn outline" onclick="openAuth()" data-i="login">Anmelden</button>
+<span class="cart">🛒 <span id="cartCount">0</span></span>
+<select id="language" onchange="changeLanguage(this.value)">
+<option value="de">🇩🇪 DE</option>
+<option value="ru">🇷🇺 RU</option>
+<option value="en">🇬🇧 EN</option>
+</select>
+</div>
+</nav>
+</header>
+
 <main>
-<section class="hero wrap"><div><div class="eyebrow">Duft · Stil · Persönlichkeit</div><h1>Dein Duft.<br><em>Dein Moment.</em></h1><p>Willkommen bei AromaLux in Rathenow. Entdecke unsere Duftauswahl direkt vor Ort und finde einen Duft, der zu dir passt.</p><div class="actions"><a class="btn" href="https://wa.me/4915231643684?text=Hallo%20AromaLux%2C%20ich%20m%C3%B6chte%20eine%20Bestellung%20aufgeben." target="_blank" rel="noopener">Per WhatsApp bestellen</a><a class="btn alt" href="#kontakt">Geschäft besuchen</a></div></div><img class="hero-photo" src="images/storefront.jpg" alt="Außenansicht des AromaLux Geschäfts"></section>
-<section class="section" id="sortiment"><div class="wrap"><div class="heading"><div class="eyebrow">AromaLux vor Ort</div><h2>Ein Blick in unser Geschäft</h2><p>Entdecke die Atmosphäre und unsere Duftpräsentation.</p></div><div class="gallery">
-<figure><img src="images/shelves.jpg" alt="Parfümflakons in den Holzregalen"><figcaption>Unsere Duftauswahl</figcaption></figure>
-<figure><img src="images/interior.jpg" alt="Einblick in den Laden"><figcaption>Ein Ort zum Entdecken</figcaption></figure>
-<figure><img src="images/storefront.jpg" alt="Schaufenster und Eingang von AromaLux"><figcaption>Besuche uns in Rathenow</figcaption></figure>
-</div></div></section>
-<section class="section" id="preise"><div class="wrap"><div class="heading"><div class="eyebrow">Duftgrößen</div><h2>Unsere Preisübersicht</h2><p>Die auf dem Produktfoto sichtbaren Größen und Preise.</p></div><div class="pricing"><img src="images/perfumes-prices.jpg" alt="Parfümflakons mit sichtbaren Preisetiketten"><div class="price-list"><h3>Ausgewählte Größen</h3><div class="price-row"><span>30 ml</span><strong>17 €</strong></div><div class="price-row"><span>50 ml</span><strong>23 €</strong></div><p class="small">Auf einem weiteren kleinen Flakon ist ein Etikett mit 7 € zu sehen. Bitte frage uns nach der genauen Größe und Verfügbarkeit.</p><a class="btn" style="margin-top:15px" href="https://wa.me/4915231643684?text=Hallo%20AromaLux%2C%20ich%20habe%20eine%20Frage%20zu%20den%20D%C3%BCften%20und%20Preisen." target="_blank" rel="noopener">Preis & Verfügbarkeit fragen</a></div></div></div></section>
-<section class="section" id="kontakt"><div class="wrap"><div class="heading"><div class="eyebrow">Wir sind für dich da</div><h2>Besuche AromaLux</h2><p>Bestellungen und Anfragen gerne direkt über WhatsApp.</p></div><div class="contact"><div class="panel"><h3>Kontakt & Öffnungszeiten</h3><p><strong>Adresse</strong><br>Goethestraße 77<br>14712 Rathenow, Deutschland</p><p><strong>Öffnungszeiten</strong><br>Montag–Samstag: 10:00–19:00 Uhr</p><p><strong>Telefon / WhatsApp</strong><br>+49 1523 1643684</p><div class="socials"><a href="https://wa.me/4915231643684" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.instagram.com/aromalux_parfums/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@aromalux.de?_r=1&_t=ZG-9BvC27bFSXx" target="_blank" rel="noopener">TikTok</a></div><a class="btn" href="https://maps.app.goo.gl/8dFekhGruKVA2XAw5" target="_blank" rel="noopener">Route in Google Maps</a></div><iframe class="map" src="https://maps.google.com/maps?q=Goethestra%C3%9Fe%2077%2C%2014712%20Rathenow%2C%20Deutschland&output=embed" loading="lazy" title="Karte zum AromaLux Geschäft"></iframe></div></div></section>
-</main><footer><div class="wrap">© <span id="year"></span> AromaLux Parfümerie · Goethestraße 77, 14712 Rathenow</div></footer>
-<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
-</body></html>
+<section class="hero" id="home">
+<div>
+<div class="eyebrow">PREMIUM PARFÜMERIE · RATHENOW</div>
+<h1>Dein Duft.<br><span>Dein Moment.</span></h1>
+<p data-i="intro">Entdecke besondere Düfte und finde deinen persönlichen Lieblingsduft bei AromaLux.</p>
+<a class="btn" href="#catalog" data-i="discover">Düfte entdecken</a>
+<a class="btn outline" href="https://wa.me/4915231643684" data-i="order">WhatsApp Bestellung</a>
+</div>
+<img src="images/storefront.jpg" alt="AromaLux Geschäft">
+</section>
+
+<section id="catalog">
+<div class="container">
+<div class="heading">
+<div class="eyebrow">AROMALUX</div>
+<h2 data-i="catalogTitle">Unsere Duftwelt</h2>
+<p data-i="catalogText">Finde deinen neuen Lieblingsduft.</p>
+</div>
+<div class="products" id="products"></div>
+</div>
+</section>
+
+<section id="social">
+<div class="container">
+<div class="heading">
+<div class="eyebrow">FOLLOW US</div>
+<h2 data-i="socialTitle">Folge AromaLux</h2>
+</div>
+<div class="socials">
+<a href="https://wa.me/4915231643684">🟢 WhatsApp</a>
+<a href="https://www.instagram.com/aromalux_parfums/" target="_blank">📸 Instagram</a>
+<a href="https://www.tiktok.com/@aromalux.de?_r=1&_t=ZG-9BvC27bFSXx" target="_blank">🎵 TikTok</a>
+</div>
+</div>
+</section>
+
+<section id="contact">
+<div class="container">
+<div class="heading">
+<div class="eyebrow">BESUCHE UNS</div>
+<h2 data-i="visit">Wir freuen uns auf dich</h2>
+</div>
+<div class="location">
+<h3>AromaLux Parfümerie</h3>
+<p>Goethestraße 77<br>14712 Rathenow, Deutschland</p>
+<p><b data-i="hours">Öffnungszeiten</b><br>Mo–Sa: 10:00–19:00 Uhr</p>
+<a class="btn" href="https://maps.app.goo.gl/8dFekhGruKVA2XAw5" target="_blank" data-i="map">📍 Google Maps öffnen</a>
+</div>
+</div>
+</section>
+
+<section id="reviews">
+<div class="container">
+<div class="heading">
+<div class="eyebrow">KUNDENSTIMMEN</div>
+<h2 data-i="reviewsTitle">Bewertungen</h2>
+</div>
+<div class="reviews">
+<p data-i="rate">Bewerte AromaLux</p>
+<div class="stars" id="stars">★★★★★</div>
+<textarea id="reviewText" class="input" placeholder="Dein Kommentar..."></textarea>
+<button class="btn" onclick="submitReview()" data-i="sendReview">Bewertung absenden</button>
+<div id="reviewList"></div>
+</div>
+</div>
+</section>
+</main>
+
+<footer>© 2026 AromaLux Parfümerie · Rathenow</footer>
+
+<div class="modal" id="authModal">
+<div class="modal-box">
+<h2>AromaLux Account</h2>
+<button class="btn" onclick="googleLogin()">Google Login</button>
+<p>Oder mit E-Mail</p>
+<input class="input" id="email" placeholder="E-Mail" type="email">
+<input class="input" id="password" placeholder="Passwort" type="password">
+<button class="btn" onclick="localLogin()">Einloggen</button>
+<button class="btn outline" onclick="register()">Registrieren</button>
+<button class="btn outline" onclick="closeAuth()">Schließen</button>
+<p id="authMessage"></p>
+</div>
+</div>
+
+<script>
+const translations={
+de:{
+home:"Startseite",catalog:"Sortiment",reviews:"Bewertungen",
+contact:"Kontakt",login:"Anmelden",intro:"Entdecke besondere Düfte und finde deinen persönlichen Lieblingsduft bei AromaLux.",
+discover:"Düfte entdecken",order:"WhatsApp Bestellung",
+catalogTitle:"Unsere Duftwelt",catalogText:"Finde deinen neuen Lieblingsduft.",
+socialTitle:"Folge AromaLux",visit:"Wir freuen uns auf dich",
+hours:"Öffnungszeiten",map:"📍 Google Maps öffnen",
+reviewsTitle:"Bewertungen",rate:"Bewerte AromaLux",
+sendReview:"Bewertung absenden"
+},
+ru:{
+home:"Главная",catalog:"Каталог",reviews:"Отзывы",
+contact:"Контакты",login:"Войти",intro:"Открой для себя особенные ароматы и найди свой любимый аромат в AromaLux.",
+discover:"Смотреть духи",order:"Заказать в WhatsApp",
+catalogTitle:"Наш мир ароматов",catalogText:"Найди свой новый любимый аромат.",
+socialTitle:"Подписывайся на AromaLux",visit:"Будем рады видеть тебя",
+hours:"Часы работы",map:"📍 Открыть Google Maps",
+reviewsTitle:"Отзывы",rate:"Оцени AromaLux",
+sendReview:"Отправить отзыв"
+},
+en:{
+home:"Home",catalog:"Catalog",reviews:"Reviews",
+contact:"Contact",login:"Sign in",intro:"Discover special fragrances and find your personal favourite at AromaLux.",
+discover:"Explore fragrances",order:"Order via WhatsApp",
+catalogTitle:"Our fragrance world",catalogText:"Find your new favourite fragrance.",
+socialTitle:"Follow AromaLux",visit:"We look forward to seeing you",
+hours:"Opening hours",map:"📍 Open Google Maps",
+reviewsTitle:"Customer reviews",rate:"Rate AromaLux",
+sendReview:"Submit review"
+}
+};
+
+let cart=[];
+let rating=5;
+
+const products=[
+{name:"Damen Parfüm",ru:"Женские духи",en:"Women's perfume",price:"17 €",size:"30 ml"},
+{name:"Herren Parfüm",ru:"Мужские духи",en:"Men's perfume",price:"23 €",size:"50 ml"},
+{name:"Unisex Duft",ru:"Унисекс",en:"Unisex fragrance",price:"23 €",size:"50 ml"}
+];
+
+function changeLanguage(lang){
+ document.documentElement.lang=lang;
+ document.querySelectorAll("[data-i]").forEach(el=>{
+  const key=el.dataset.i;
+  if(translations[lang][key])el.textContent=translations[lang][key];
+ });
+ renderProducts(lang);
+ localStorage.setItem("aromalux-language",lang);
+}
+
+function renderProducts(lang="de"){
+ document.getElementById("products").innerHTML=products.map((p,i)=>`
+ <article class="product">
+ <img src="images/perfumes-prices.jpg" alt="Parfüm">
+ <h3>${lang==="ru"?p.ru:lang==="en"?p.en:p.name}</h3>
+ <p>${p.size}</p>
+ <div class="price">${p.price}</div>
+ <button onclick="addToCart(${i})">${lang==="ru"?"В корзину":lang==="en"?"Add to cart":"In den Warenkorb"}</button>
+ </article>`).join("");
+}
+
+function addToCart(i){
+ cart.push(products[i]);
+ document.getElementById("cartCount").textContent=cart.length;
+ const text=cart.map(p=>p.name+" "+p.size+" "+p.price).join("\n");
+ const url="https://wa.me/4915231643684?text="+encodeURIComponent("Hallo AromaLux! Meine Bestellung:\n"+text);
+ if(confirm("Bestellung per WhatsApp senden?"))window.open(url,"_blank");
+}
+
+document.getElementById("stars").onclick=e=>{
+ if(e.target!==e.currentTarget)return;
+};
+document.getElementById("stars").addEventListener("click",e=>{
+ const rect=e.currentTarget.getBoundingClientRect();
+ rating=Math.max(1,Math.min(5,Math.ceil((e.clientX-rect.left)/rect.width*5)));
+ e.currentTarget.textContent="★".repeat(rating)+"☆".repeat(5-rating);
+});
+
+function submitReview(){
+ const text=document.getElementById("reviewText").value.trim();
+ if(!text)return alert("Bitte Kommentar schreiben");
+ const div=document.createElement("p");
+ div.textContent="★".repeat(rating)+"☆".repeat(5-rating)+" — "+text;
+ document.getElementById("reviewList").prepend(div);
+ document.getElementById("reviewText").value="";
+}
+
+function openAuth(){document.getElementById("authModal").style.display="flex"}
+function closeAuth(){document.getElementById("authModal").style.display="none"}
+function localLogin(){
+ document.getElementById("authMessage").textContent=
+ "Für echte Anmeldung muss ein Authentifizierungsserver verbunden werden.";
+}
+function register(){localLogin()}
+function googleLogin(){localLogin()}
+
+const savedLang=localStorage.getItem("aromalux-language")||"de";
+document.getElementById("language").value=savedLang;
+changeLanguage(savedLang);
+</script>
+</body>
+                                                                          </html>
+  
