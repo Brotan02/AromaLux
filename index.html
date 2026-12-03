@@ -1,331 +1,400 @@
-
 <!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AromaLux | Premium Parfümerie</title>
+<title>AromaLux — Premium Parfümerie</title>
 <style>
-:root {
-  --gold:#d8b66e;
-  --bg:#100e0b;
-  --panel:#1c1914;
-  --text:#f7f0e3;
-  --muted:#b9ad99;
+:root{
+ --gold:#dfbd69;
+ --black:#080807;
+ --panel:#15140f;
+ --muted:#aaa18f;
 }
 *{box-sizing:border-box}
 body{
-  margin:0;background:var(--bg);color:var(--text);
-  font-family:Arial,sans-serif;
+ margin:0;background:var(--black);color:#fff;
+ font-family:Arial,sans-serif;
 }
+button,a{font:inherit}
+button{cursor:pointer}
 a{color:inherit;text-decoration:none}
-button{cursor:pointer;font:inherit}
 header{
-  position:sticky;top:0;z-index:10;
-  background:#100e0bf2;border-bottom:1px solid #443a29;
+ height:82px;position:sticky;top:0;z-index:10;
+ background:#080807ed;border-bottom:1px solid #554321;
+ display:flex;align-items:center;justify-content:space-between;
+ padding:0 22px;
 }
-nav{
-  max-width:1200px;margin:auto;padding:17px 4%;
-  display:flex;align-items:center;justify-content:space-between;
+.icon-btn{
+ background:none;border:0;color:var(--gold);
+ font-size:27px;padding:10px;
 }
-.logo{font:30px Georgia;color:var(--gold);letter-spacing:2px}
-.logo small{display:block;font:9px Arial;text-align:center;letter-spacing:4px}
-.navlinks{display:flex;gap:22px;align-items:center}
-.navlinks a:hover{color:var(--gold)}
-select,.input{
-  background:var(--panel);color:var(--text);
-  border:1px solid #665331;padding:11px;border-radius:5px;
+.logo img{
+ width:145px;height:68px;object-fit:contain;
+}
+.right{display:flex;align-items:center;gap:12px}
+select{
+ background:#17140e;color:var(--gold);
+ border:1px solid #80652e;padding:9px;border-radius:5px;
+}
+.drawer-bg{
+ position:fixed;inset:0;background:#000b;z-index:19;
+ display:none;
+}
+.drawer{
+ position:fixed;left:0;top:0;bottom:0;width:310px;
+ max-width:85%;background:#12110d;z-index:20;
+ padding:25px;border-right:1px solid var(--gold);
+ transform:translateX(-105%);transition:.3s;
+}
+.drawer.open{transform:translateX(0)}
+.drawer-bg.open{display:block}
+.drawer-top{
+ display:flex;justify-content:space-between;
+ align-items:center;margin-bottom:30px;
+}
+.drawer a,.drawer button.menu-link{
+ display:block;width:100%;text-align:left;
+ padding:16px 8px;border:0;border-bottom:1px solid #393124;
+ color:white;background:none;
+}
+.drawer a:hover,.drawer button:hover{color:var(--gold)}
+.gold-btn{
+ background:var(--gold);color:#17120a;
+ border:0;padding:14px 22px;border-radius:3px;
+ font-weight:bold;display:inline-block;
+}
+.outline-btn{
+ background:transparent;color:var(--gold);
+ border:1px solid var(--gold);padding:13px 20px;
+ border-radius:3px;display:inline-block;
 }
 .hero{
-  max-width:1200px;margin:auto;padding:75px 4%;
-  display:grid;grid-template-columns:1fr 1fr;gap:40px;
-  align-items:center;
+ min-height:600px;display:flex;align-items:center;
+ padding:70px 8%;position:relative;
+ background:linear-gradient(90deg,#080807 20%,#080807a8 65%,#08080766),
+ url("images/hero.jpg") center/cover;
 }
-.hero h1{font:clamp(48px,7vw,80px)/1.05 Georgia;margin:15px 0}
-.hero h1 span{color:var(--gold);font-style:italic}
-.hero p{color:var(--muted);line-height:1.8}
-.hero img{width:100%;height:420px;object-fit:cover;border:1px solid #665331}
-.eyebrow{color:var(--gold);letter-spacing:3px;font-size:12px}
-.btn{
-  display:inline-block;padding:13px 20px;
-  background:var(--gold);color:#17120a;
-  border:1px solid var(--gold);font-weight:bold;
-  border-radius:4px;margin:6px 5px 6px 0;
+.hero-content{max-width:650px}
+.eyebrow{
+ color:var(--gold);letter-spacing:5px;font-size:12px;
 }
-.btn.outline{background:transparent;color:var(--gold)}
-section{padding:65px 4%;border-top:1px solid #30291f}
-.container{max-width:1200px;margin:auto}
-.heading{text-align:center;margin-bottom:35px}
-.heading h2{font:40px Georgia}
+h1{
+ font:clamp(48px,8vw,82px)/1.05 Georgia,serif;
+ margin:22px 0;
+}
+h1 span{color:var(--gold);font-style:italic}
+.hero p{color:#c4b9a5;line-height:1.9;max-width:480px}
+.section{padding:80px 7%}
+.heading{text-align:center;margin-bottom:45px}
+.heading h2{font:40px Georgia,serif;color:var(--gold)}
 .heading p{color:var(--muted)}
 .products{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+ display:grid;grid-template-columns:repeat(3,1fr);gap:24px;
 }
 .product{
-  background:var(--panel);border:1px solid #41372a;padding:15px;
+ background:var(--panel);border:1px solid #403522;
+ padding:15px;transition:.3s;
 }
-.product img{width:100%;height:240px;object-fit:cover}
+.product:hover{transform:translateY(-6px);border-color:var(--gold)}
+.product img{
+ width:100%;height:280px;object-fit:cover;background:#201c14;
+}
 .product h3{font:25px Georgia}
 .product p{color:var(--muted)}
-.price{color:var(--gold);font-weight:bold}
-.product button{
-  background:var(--gold);border:0;padding:11px 15px;
-  width:100%;margin-top:12px;
-}
+.price{color:var(--gold);font-size:20px}
+.product button{width:100%;margin-top:15px}
 .socials{
-  display:flex;justify-content:center;flex-wrap:wrap;gap:15px;
+ display:flex;justify-content:center;gap:20px;flex-wrap:wrap;
 }
-.socials a{
-  border:1px solid var(--gold);padding:16px 24px;
-  color:var(--gold);min-width:145px;text-align:center;
+.social{
+ border:1px solid #79602f;padding:22px 30px;
+ min-width:180px;text-align:center;color:var(--gold);
+ transition:.2s;
 }
-.socials a:hover{background:var(--gold);color:#100e0b}
+.social:hover{background:var(--gold);color:#080807}
 .location{
-  max-width:650px;margin:auto;background:var(--panel);
-  border:1px solid #665331;padding:25px;text-align:center;
+ max-width:600px;margin:auto;text-align:center;
+ background:var(--panel);border:1px solid #71582b;padding:35px;
 }
-.location h3{color:var(--gold);font:28px Georgia}
-.location p{color:var(--muted);line-height:1.8}
-.reviews{
-  max-width:650px;margin:auto;background:var(--panel);
-  padding:25px;border:1px solid #665331;
+.location h3{color:var(--gold);font:30px Georgia}
+.location p{color:var(--muted);line-height:1.9}
+.review-box{
+ max-width:650px;margin:auto;background:var(--panel);
+ border:1px solid #71582b;padding:25px;
 }
-.stars{font-size:30px;color:var(--gold);cursor:pointer}
-textarea{width:100%;min-height:100px;margin:12px 0}
-footer{text-align:center;padding:30px;color:var(--muted)}
+.stars{font-size:32px;color:var(--gold);cursor:pointer}
+textarea,input{
+ width:100%;background:#090908;color:white;
+ border:1px solid #665331;padding:13px;margin:9px 0;
+}
+textarea{min-height:110px}
+footer{
+ padding:40px;text-align:center;color:var(--muted);
+ border-top:1px solid #403522;
+}
 .modal{
-  display:none;position:fixed;inset:0;background:#000c;
-  z-index:20;align-items:center;justify-content:center;padding:15px;
+ display:none;position:fixed;inset:0;z-index:30;
+ background:#000c;align-items:center;justify-content:center;
+ padding:15px;
 }
 .modal-box{
-  background:var(--panel);border:1px solid var(--gold);
-  padding:28px;width:100%;max-width:400px;
+ background:#15140f;border:1px solid var(--gold);
+ padding:30px;width:100%;max-width:410px;
 }
-.modal-box input{width:100%;margin:8px 0}
-.cart{color:var(--gold)}
+.modal-box h2{color:var(--gold);font-family:Georgia}
+.modal-box button{width:100%;margin-top:9px}
+.close{float:right;background:none;color:var(--gold);border:0;font-size:25px}
 @media(max-width:750px){
- .hero{grid-template-columns:1fr;padding-top:40px}
- .hero img{height:300px}
  .products{grid-template-columns:1fr 1fr}
- .navlinks{gap:10px;font-size:12px;flex-wrap:wrap;justify-content:flex-end}
- .logo{font-size:22px}
+ .hero{min-height:510px;padding:55px 7%}
+ .section{padding:55px 5%}
+ .logo img{width:110px}
 }
 @media(max-width:480px){
  .products{grid-template-columns:1fr}
- nav{align-items:flex-start}
- .navlinks{max-width:190px}
+ header{padding:0 10px}
+ .hero{min-height:470px}
 }
 </style>
 </head>
 <body>
 
 <header>
-<nav>
-<a class="logo" href="#">AromaLux<small>PARFÜMERIE</small></a>
-<div class="navlinks">
-<a href="#home" data-i="home">Startseite</a>
-<a href="#catalog" data-i="catalog">Sortiment</a>
-<a href="#reviews" data-i="reviews">Bewertungen</a>
-<a href="#contact" data-i="contact">Kontakt</a>
-<button class="btn outline" onclick="openAuth()" data-i="login">Anmelden</button>
-<span class="cart">🛒 <span id="cartCount">0</span></span>
-<select id="language" onchange="changeLanguage(this.value)">
-<option value="de">🇩🇪 DE</option>
-<option value="ru">🇷🇺 RU</option>
-<option value="en">🇬🇧 EN</option>
-</select>
-</div>
-</nav>
+ <button class="icon-btn" onclick="menu(true)" aria-label="Menü öffnen">☰</button>
+
+ <a href="#" class="logo">
+  <img src="logo.jpg" alt="AromaLux Logo">
+ </a>
+
+ <div class="right">
+  <select id="lang" onchange="setLang(this.value)">
+   <option value="de">🇩🇪</option>
+   <option value="ru">🇷🇺</option>
+   <option value="en">🇬🇧</option>
+  </select>
+ </div>
 </header>
+
+<div class="drawer-bg" id="shade" onclick="menu(false)"></div>
+<aside class="drawer" id="drawer">
+ <div class="drawer-top">
+  <span style="color:var(--gold);font:25px Georgia">AromaLux</span>
+  <button class="icon-btn" onclick="menu(false)">✕</button>
+ </div>
+ <button class="gold-btn" style="width:100%" onclick="auth('login')" data-t="login">Anmelden</button>
+ <button class="outline-btn" style="width:100%;margin-top:10px" onclick="auth('register')" data-t="register">Registrieren</button>
+
+ <a href="#home" onclick="menu(false)" data-t="home">Startseite</a>
+ <a href="#catalog" onclick="menu(false)" data-t="catalog">Parfüm-Katalog</a>
+ <a href="#social" onclick="menu(false)" data-t="social">Social Media</a>
+ <a href="#reviews" onclick="menu(false)" data-t="reviews">Bewertungen</a>
+ <a href="#contact" onclick="menu(false)" data-t="contact">Kontakt</a>
+
+ <div style="margin-top:35px;color:var(--muted);font-size:12px">
+  PREMIUM PARFÜMERIE<br><br>
+  Mo–Sa · 10:00–19:00 Uhr
+ </div>
+</aside>
 
 <main>
 <section class="hero" id="home">
-<div>
-<div class="eyebrow">PREMIUM PARFÜMERIE · RATHENOW</div>
-<h1>Dein Duft.<br><span>Dein Moment.</span></h1>
-<p data-i="intro">Entdecke besondere Düfte und finde deinen persönlichen Lieblingsduft bei AromaLux.</p>
-<a class="btn" href="#catalog" data-i="discover">Düfte entdecken</a>
-<a class="btn outline" href="https://wa.me/4915231643684" data-i="order">WhatsApp Bestellung</a>
-</div>
-<img src="images/storefront.jpg" alt="AromaLux Geschäft">
+ <div class="hero-content">
+  <div class="eyebrow">EXCLUSIVE FRAGRANCES</div>
+  <h1>AromaLux<br><span data-t="slogan">Dein Duft. Dein Stil.</span></h1>
+  <p data-t="intro">Entdecke die Welt exklusiver Düfte. Finde einen Duft, der deine Persönlichkeit unterstreicht.</p>
+  <a href="#catalog" class="gold-btn" data-t="discover">Düfte entdecken</a>
+  <a href="https://wa.me/4915231643684" class="outline-btn" data-t="order">Jetzt bestellen</a>
+ </div>
 </section>
 
-<section id="catalog">
-<div class="container">
-<div class="heading">
-<div class="eyebrow">AROMALUX</div>
-<h2 data-i="catalogTitle">Unsere Duftwelt</h2>
-<p data-i="catalogText">Finde deinen neuen Lieblingsduft.</p>
-</div>
-<div class="products" id="products"></div>
-</div>
+<section class="section" id="catalog">
+ <div class="heading">
+  <div class="eyebrow">AROMALUX COLLECTION</div>
+  <h2 data-t="collection">Unsere Kollektion</h2>
+  <p data-t="collectionText">Finde deinen persönlichen Lieblingsduft.</p>
+ </div>
+ <div class="products" id="products"></div>
 </section>
 
-<section id="social">
-<div class="container">
-<div class="heading">
-<div class="eyebrow">FOLLOW US</div>
-<h2 data-i="socialTitle">Folge AromaLux</h2>
-</div>
-<div class="socials">
-<a href="https://wa.me/4915231643684">🟢 WhatsApp</a>
-<a href="https://www.instagram.com/aromalux_parfums/" target="_blank">📸 Instagram</a>
-<a href="https://www.tiktok.com/@aromalux.de?_r=1&_t=ZG-9BvC27bFSXx" target="_blank">🎵 TikTok</a>
-</div>
-</div>
+<section class="section" id="social">
+ <div class="heading">
+  <div class="eyebrow">STAY CONNECTED</div>
+  <h2 data-t="follow">Folge uns</h2>
+ </div>
+ <div class="socials">
+  <a class="social" href="https://wa.me/4915231643684">✉️<br><br>WhatsApp</a>
+  <a class="social" href="https://www.instagram.com/" target="_blank">◎<br><br>Instagram</a>
+  <a class="social" href="https://www.tiktok.com/@aromalux.de?_r=1&_t=ZG-9BvC27bFSXx" target="_blank">♪<br><br>TikTok</a>
+ </div>
 </section>
 
-<section id="contact">
-<div class="container">
-<div class="heading">
-<div class="eyebrow">BESUCHE UNS</div>
-<h2 data-i="visit">Wir freuen uns auf dich</h2>
-</div>
-<div class="location">
-<h3>AromaLux Parfümerie</h3>
-<p>Goethestraße 77<br>14712 Rathenow, Deutschland</p>
-<p><b data-i="hours">Öffnungszeiten</b><br>Mo–Sa: 10:00–19:00 Uhr</p>
-<a class="btn" href="https://maps.app.goo.gl/8dFekhGruKVA2XAw5" target="_blank" data-i="map">📍 Google Maps öffnen</a>
-</div>
-</div>
+<section class="section" id="contact">
+ <div class="heading">
+  <div class="eyebrow">VISIT OUR STORE</div>
+  <h2 data-t="visit">Besuche AromaLux</h2>
+ </div>
+ <div class="location">
+  <h3>AromaLux</h3>
+  <p data-t="address">Adresse unseres Geschäfts</p>
+  <p><b data-t="hours">Öffnungszeiten</b><br>Mo–Sa: 10:00–19:00 Uhr</p>
+  <a class="gold-btn" href="https://maps.app.goo.gl/8dFekhGruKVA2XAw5" target="_blank" data-t="map">📍 Google Maps öffnen</a>
+ </div>
 </section>
 
-<section id="reviews">
-<div class="container">
-<div class="heading">
-<div class="eyebrow">KUNDENSTIMMEN</div>
-<h2 data-i="reviewsTitle">Bewertungen</h2>
-</div>
-<div class="reviews">
-<p data-i="rate">Bewerte AromaLux</p>
-<div class="stars" id="stars">★★★★★</div>
-<textarea id="reviewText" class="input" placeholder="Dein Kommentar..."></textarea>
-<button class="btn" onclick="submitReview()" data-i="sendReview">Bewertung absenden</button>
-<div id="reviewList"></div>
-</div>
-</div>
+<section class="section" id="reviews">
+ <div class="heading">
+  <div class="eyebrow">CUSTOMER EXPERIENCE</div>
+  <h2 data-t="reviewsTitle">Kundenbewertungen</h2>
+ </div>
+ <div class="review-box">
+  <p data-t="rate">Wie gefällt dir AromaLux?</p>
+  <div class="stars" id="stars">★★★★★</div>
+  <textarea id="comment" data-placeholder="comment" placeholder="Schreibe deinen Kommentar..."></textarea>
+  <button class="gold-btn" onclick="sendReview()" data-t="send">Bewertung absenden</button>
+  <div id="reviewList"></div>
+ </div>
 </section>
 </main>
 
-<footer>© 2026 AromaLux Parfümerie · Rathenow</footer>
+<footer>
+ <div class="logo" style="margin-bottom:15px">AromaLux</div>
+ © 2026 AromaLux · Premium Parfümerie
+</footer>
 
 <div class="modal" id="authModal">
-<div class="modal-box">
-<h2>AromaLux Account</h2>
-<button class="btn" onclick="googleLogin()">Google Login</button>
-<p>Oder mit E-Mail</p>
-<input class="input" id="email" placeholder="E-Mail" type="email">
-<input class="input" id="password" placeholder="Passwort" type="password">
-<button class="btn" onclick="localLogin()">Einloggen</button>
-<button class="btn outline" onclick="register()">Registrieren</button>
-<button class="btn outline" onclick="closeAuth()">Schließen</button>
-<p id="authMessage"></p>
-</div>
+ <div class="modal-box">
+  <button class="close" onclick="closeAuth()">×</button>
+  <h2 id="authTitle">AromaLux Account</h2>
+  <button class="outline-btn" onclick="googleLogin()">G Google</button>
+  <p style="color:var(--muted)">— E-Mail —</p>
+  <input type="email" id="email" placeholder="E-Mail-Adresse">
+  <input type="password" id="password" placeholder="Passwort">
+  <button class="gold-btn" onclick="emailAction()" id="emailButton">Anmelden</button>
+  <p id="authMessage" style="color:var(--gold)"></p>
+ </div>
 </div>
 
 <script>
-const translations={
-de:{
-home:"Startseite",catalog:"Sortiment",reviews:"Bewertungen",
-contact:"Kontakt",login:"Anmelden",intro:"Entdecke besondere Düfte und finde deinen persönlichen Lieblingsduft bei AromaLux.",
-discover:"Düfte entdecken",order:"WhatsApp Bestellung",
-catalogTitle:"Unsere Duftwelt",catalogText:"Finde deinen neuen Lieblingsduft.",
-socialTitle:"Folge AromaLux",visit:"Wir freuen uns auf dich",
-hours:"Öffnungszeiten",map:"📍 Google Maps öffnen",
-reviewsTitle:"Bewertungen",rate:"Bewerte AromaLux",
-sendReview:"Bewertung absenden"
-},
-ru:{
-home:"Главная",catalog:"Каталог",reviews:"Отзывы",
-contact:"Контакты",login:"Войти",intro:"Открой для себя особенные ароматы и найди свой любимый аромат в AromaLux.",
-discover:"Смотреть духи",order:"Заказать в WhatsApp",
-catalogTitle:"Наш мир ароматов",catalogText:"Найди свой новый любимый аромат.",
-socialTitle:"Подписывайся на AromaLux",visit:"Будем рады видеть тебя",
-hours:"Часы работы",map:"📍 Открыть Google Maps",
-reviewsTitle:"Отзывы",rate:"Оцени AromaLux",
-sendReview:"Отправить отзыв"
-},
-en:{
-home:"Home",catalog:"Catalog",reviews:"Reviews",
-contact:"Contact",login:"Sign in",intro:"Discover special fragrances and find your personal favourite at AromaLux.",
-discover:"Explore fragrances",order:"Order via WhatsApp",
-catalogTitle:"Our fragrance world",catalogText:"Find your new favourite fragrance.",
-socialTitle:"Follow AromaLux",visit:"We look forward to seeing you",
-hours:"Opening hours",map:"📍 Open Google Maps",
-reviewsTitle:"Customer reviews",rate:"Rate AromaLux",
-sendReview:"Submit review"
-}
+const texts={
+ de:{
+ login:"Anmelden",register:"Registrieren",home:"Startseite",
+ catalog:"Parfüm-Katalog",social:"Social Media",reviews:"Bewertungen",
+ contact:"Kontakt",slogan:"Dein Duft. Dein Stil.",
+ intro:"Entdecke die Welt exklusiver Düfte. Finde einen Duft, der deine Persönlichkeit unterstreicht.",
+ discover:"Düfte entdecken",order:"Jetzt bestellen",
+ collection:"Unsere Kollektion",collectionText:"Finde deinen persönlichen Lieblingsduft.",
+ follow:"Folge uns",visit:"Besuche AromaLux",
+ address:"Adresse unseres Geschäfts",hours:"Öffnungszeiten",
+ map:"📍 Google Maps öffnen",reviewsTitle:"Kundenbewertungen",
+ rate:"Wie gefällt dir AromaLux?",send:"Bewertung absenden",
+ comment:"Schreibe deinen Kommentar..."
+ },
+ ru:{
+ login:"Войти",register:"Регистрация",home:"Главная",
+ catalog:"Каталог духов",social:"Социальные сети",reviews:"Отзывы",
+ contact:"Контакты",slogan:"Твой аромат. Твой стиль.",
+ intro:"Открой мир эксклюзивных ароматов. Найди аромат, который подчеркнёт твою индивидуальность.",
+ discover:"Смотреть ароматы",order:"Заказать сейчас",
+ collection:"Наша коллекция",collectionText:"Найди свой любимый аромат.",
+ follow:"Наши социальные сети",visit:"Посети AromaLux",
+ address:"Адрес нашего магазина",hours:"Часы работы",
+ map:"📍 Открыть Google Maps",reviewsTitle:"Отзывы клиентов",
+ rate:"Как тебе AromaLux?",send:"Отправить отзыв",
+ comment:"Напиши свой комментарий..."
+ },
+ en:{
+ login:"Sign in",register:"Register",home:"Home",
+ catalog:"Perfume collection",social:"Social media",reviews:"Reviews",
+ contact:"Contact",slogan:"Your scent. Your style.",
+ intro:"Discover exclusive fragrances. Find a scent that expresses your personality.",
+ discover:"Explore fragrances",order:"Order now",
+ collection:"Our collection",collectionText:"Find your personal favourite fragrance.",
+ follow:"Follow us",visit:"Visit AromaLux",
+ address:"Our store address",hours:"Opening hours",
+ map:"📍 Open Google Maps",reviewsTitle:"Customer reviews",
+ rate:"How do you like AromaLux?",send:"Submit review",
+ comment:"Write your comment..."
+ }
 };
-
-let cart=[];
-let rating=5;
 
 const products=[
-{name:"Damen Parfüm",ru:"Женские духи",en:"Women's perfume",price:"17 €",size:"30 ml"},
-{name:"Herren Parfüm",ru:"Мужские духи",en:"Men's perfume",price:"23 €",size:"50 ml"},
-{name:"Unisex Duft",ru:"Унисекс",en:"Unisex fragrance",price:"23 €",size:"50 ml"}
+ {name:"Royal Gold",price:"29,90 €",img:"images/perfume1.jpg"},
+ {name:"Luxury Oud",price:"34,90 €",img:"images/perfume2.jpg"},
+ {name:"Golden Rose",price:"24,90 €",img:"images/perfume3.jpg"}
 ];
 
-function changeLanguage(lang){
+let language="de",rating=5;
+
+function menu(open){
+ document.getElementById("drawer").classList.toggle("open",open);
+ document.getElementById("shade").classList.toggle("open",open);
+}
+function setLang(lang){
+ language=lang;
  document.documentElement.lang=lang;
- document.querySelectorAll("[data-i]").forEach(el=>{
-  const key=el.dataset.i;
-  if(translations[lang][key])el.textContent=translations[lang][key];
+ document.querySelectorAll("[data-t]").forEach(el=>{
+  const key=el.dataset.t;
+  if(texts[lang][key])el.textContent=texts[lang][key];
  });
- renderProducts(lang);
+ document.querySelectorAll("[data-placeholder]").forEach(el=>{
+  el.placeholder=texts[lang][el.dataset.placeholder];
+ });
+ renderProducts();
  localStorage.setItem("aromalux-language",lang);
 }
-
-function renderProducts(lang="de"){
- document.getElementById("products").innerHTML=products.map((p,i)=>`
+function renderProducts(){
+ const labels={
+ de:"In den Warenkorb",ru:"В WhatsApp",en:"Order via WhatsApp"
+ };
+ document.getElementById("products").innerHTML=products.map(p=>`
  <article class="product">
- <img src="images/perfumes-prices.jpg" alt="Parfüm">
- <h3>${lang==="ru"?p.ru:lang==="en"?p.en:p.name}</h3>
- <p>${p.size}</p>
- <div class="price">${p.price}</div>
- <button onclick="addToCart(${i})">${lang==="ru"?"В корзину":lang==="en"?"Add to cart":"In den Warenkorb"}</button>
+ <img src="${p.img}" alt="${p.name}">
+ <h3>${p.name}</h3>
+ <p class="price">${p.price}</p>
+ <a class="gold-btn" style="display:block;text-align:center"
+ href="https://wa.me/4915231643684?text=${encodeURIComponent("Hallo AromaLux! Ich interessiere mich für "+p.name)}">
+ ${labels[language]}
+ </a>
  </article>`).join("");
 }
-
-function addToCart(i){
- cart.push(products[i]);
- document.getElementById("cartCount").textContent=cart.length;
- const text=cart.map(p=>p.name+" "+p.size+" "+p.price).join("\n");
- const url="https://wa.me/4915231643684?text="+encodeURIComponent("Hallo AromaLux! Meine Bestellung:\n"+text);
- if(confirm("Bestellung per WhatsApp senden?"))window.open(url,"_blank");
+function auth(type){
+ menu(false);
+ document.getElementById("authModal").style.display="flex";
+ document.getElementById("authTitle").textContent=
+ type==="login"?texts[language].login:texts[language].register;
+ document.getElementById("emailButton").textContent=
+ type==="login"?texts[language].login:texts[language].register;
 }
-
-document.getElementById("stars").onclick=e=>{
- if(e.target!==e.currentTarget)return;
-};
+function closeAuth(){
+ document.getElementById("authModal").style.display="none";
+}
+function emailAction(){
+ document.getElementById("authMessage").textContent=
+ "Für echte Anmeldung, E-Mail-Bestätigung und Kontenverwaltung muss Firebase verbunden werden.";
+}
+function googleLogin(){
+ document.getElementById("authMessage").textContent=
+ "Google OAuth muss noch eingerichtet werden.";
+}
 document.getElementById("stars").addEventListener("click",e=>{
  const rect=e.currentTarget.getBoundingClientRect();
  rating=Math.max(1,Math.min(5,Math.ceil((e.clientX-rect.left)/rect.width*5)));
  e.currentTarget.textContent="★".repeat(rating)+"☆".repeat(5-rating);
 });
-
-function submitReview(){
- const text=document.getElementById("reviewText").value.trim();
- if(!text)return alert("Bitte Kommentar schreiben");
- const div=document.createElement("p");
- div.textContent="★".repeat(rating)+"☆".repeat(5-rating)+" — "+text;
- document.getElementById("reviewList").prepend(div);
- document.getElementById("reviewText").value="";
+function sendReview(){
+ const comment=document.getElementById("comment").value.trim();
+ if(!comment)return alert(texts[language].comment);
+ const item=document.createElement("p");
+ item.style.borderTop="1px solid #665331";
+ item.style.padding="12px 0";
+ item.textContent="★".repeat(rating)+"☆".repeat(5-rating)+" — "+comment;
+ document.getElementById("reviewList").prepend(item);
+ document.getElementById("comment").value="";
 }
-
-function openAuth(){document.getElementById("authModal").style.display="flex"}
-function closeAuth(){document.getElementById("authModal").style.display="none"}
-function localLogin(){
- document.getElementById("authMessage").textContent=
- "Für echte Anmeldung muss ein Authentifizierungsserver verbunden werden.";
-}
-function register(){localLogin()}
-function googleLogin(){localLogin()}
-
-const savedLang=localStorage.getItem("aromalux-language")||"de";
-document.getElementById("language").value=savedLang;
-changeLanguage(savedLang);
+document.getElementById("lang").value=
+ localStorage.getItem("aromalux-language")||"de";
+setLang(document.getElementById("lang").value);
 </script>
 </body>
-                                                                          </html>
-  
+</html>
